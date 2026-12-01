@@ -169,8 +169,14 @@ Para desligar o app sem usar o Terminal. Plano aprovado pelo dono.
   contagem 0 depois deles (print). A otimização com IA não foi conferida.
 - [x] Limpeza das 21 conversas antigas, a pedido do dono (01/12, prints: 21 pastas apagadas, contagem 0).
 - [x] Depois da limpeza, a contagem continuou 0 (01/12, print).
-- [ ] Commit, Pull Request e merge, a pedido do dono. Versão: o dono decide.
+- [x] Commit, Pull Request #11 e merge (`847c8ce`) pelo dono (01/12, prints).
 - **Pronto quando:** no Mac, depois de usar o app, a frase inventada não aparecer em `~/.claude`.
+
+## Versão 2.2.1 (01/12): lançar a privacidade do Claude local
+- [x] Decidido pelo dono (01/12): versão 2.2.1. Número atualizado no código, no `.app` e no
+  `CHANGELOG.md` (em cópia, sem commit).
+- [ ] Testar em Linux e conferir no Mac (`make check`, gerar o `.app` e ver a versão 2.2.1).
+- [ ] Fechamento: commit, Pull Request, merge, tag `v2.2.1` e apagar a branch.
 
 ## Depois da fase 4: conversa completa na pasta do projeto do cliente
 Ideia do dono (26/11), a fazer em chat próprio.
