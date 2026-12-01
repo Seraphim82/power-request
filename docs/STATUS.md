@@ -1,6 +1,6 @@
 # Status do projeto
 
-Atualizado em 30/11/2026.
+Atualizado em 01/12/2026.
 
 ## Onde parou
 
@@ -79,8 +79,9 @@ Atualizado em 30/11/2026.
    Terminal. Branches apagadas. **Conferido em 30/11 pelo Git (Mac e GitHub):** a `main` e a tag
    `v2.2.0` estão em `b643fd8`, a tag é anotada e no GitHub só há a branch `main`. O stash antigo
    continua guardado.
-5. **Privacidade do Claude local** (01/12, OK do dono ao plano), branch
-   `recurso/privacidade-claude-local`, sem commit. No Mac (print do dono): 21 arquivos de conversa em
+5. **Privacidade do Claude local** (01/12, OK do dono ao plano). **Na `main`:** Pull Request #11,
+   6 verificações verdes e sem alertas novos (print do dono), merge `847c8ce` pelo dono; a branch
+   local foi apagada (conferido no Mac). No Mac (print do dono): 21 arquivos de conversa em
    `~/.claude/projects` vindos do app. Código: `--no-session-persistence` e
    `CLAUDE_CODE_SKIP_PROMPT_HISTORY=1` no ponto único. **Em cópia em Linux (Python 3.10, Claude
    simulado):** 510 testes de backend (503 anteriores, nenhum alterado, e 7 novos); 5 dos novos falham
@@ -90,10 +91,14 @@ Atualizado em 30/11/2026.
    dono, sem print do envio; não foi dito qual IA**), a contagem de arquivos de conversa continuou
    em 21 e a busca da frase em `~/.claude` não achou nada (prints). Os 21 arquivos eram todos de
    27/11 (17:34 a 23:24); nenhum de 01/12 (print). **Limpeza (01/12, prints do dono):** as 21 pastas
-   `power-request-claude*` foram apagadas e a contagem foi a 0. **Não conferidos:** **Depois da limpeza (01/12):** com o app aberto, Testar Conexão, revisão e Sequenciar funcionaram
+   `power-request-claude*` foram apagadas e a contagem foi a 0. **Depois da limpeza (01/12):** com o app aberto, Testar Conexão, revisão e Sequenciar funcionaram
    (relato do dono) e a contagem continuou em **0** (print). **Não conferidos:** a otimização com IA;
-   o `history.jsonl`; o Claude real recusando a opção em versão antiga. Falta commit, Pull Request e
-   a escolha do número da versão (decisão do dono).
+   o `history.jsonl`; o Claude real recusando a opção em versão antiga.
+6. **Versão 2.2.1** (número escolhido pelo dono em 01/12, ainda não publicada), na branch
+   `versao/2.2.1`: só o número da versão (`backend/main.py`, `frontend/package.json` e
+   `package-lock.json`, `build_mac_app.sh`) e os documentos. Sem commit. **Em cópia em Linux
+   (01/12, Python 3.10, Claude simulado):** 510 testes de backend passaram, nenhum teste alterado, e
+   `APP_VERSION` aparece como 2.2.1. Frontend, tipos, build e o `.app` **não** foram rodados aqui.
 
 Testes das correções (27/11). Com o número 2.1.1, o `make check` passou no Mac (print do dono):
 435 testes de backend, 22 de frontend, tipos e build. Os testes manuais abaixo são de antes da
