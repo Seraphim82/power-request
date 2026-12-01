@@ -155,7 +155,22 @@ Para desligar o app sem usar o Terminal. Plano aprovado pelo dono.
 - [x] Commit, Pull Request #9 e merge (`3943dea`) pelo dono (27/11).
 - [x] Decidido pelo dono (27/11): versão 2.2.0. Número atualizado no código e no `CHANGELOG.md`.
 - [x] Gerar e testar o `.app` da 2.2.0 no Mac (27/11, relato do dono).
-- [ ] Fechamento: commit, Pull Request, merge, tag `v2.2.0` e apagar a branch.
+- [x] Fechamento: commit, Pull Request #10, merge (`b643fd8`), tag `v2.2.0` e branches apagadas
+  (27/11; Git conferido em 30/11).
+
+## Privacidade do Claude local (item sugerido em 27/11, plano aprovado pelo dono em 01/12)
+- **Objetivo:** o texto enviado pelo app ao Claude local não ficar gravado em `~/.claude`.
+- **Medido no Mac (print do dono, 01/12):** 21 arquivos de conversa em pastas `power-request-claude*`.
+- **Como:** `--no-session-persistence` e `CLAUDE_CODE_SKIP_PROMPT_HISTORY=1` no ponto único; teste novo.
+- [x] Código e teste novo (01/12, branch `recurso/privacidade-claude-local`, em cópia em Linux).
+- [x] Conferir no Mac (01/12): `make check` e um envio com frase inventada (relato), sem arquivo novo
+  e sem a frase em `~/.claude` (prints).
+- [x] Conferir no Mac os outros usos (01/12): Testar Conexão, revisão e Sequenciar (relato) e
+  contagem 0 depois deles (print). A otimização com IA não foi conferida.
+- [x] Limpeza das 21 conversas antigas, a pedido do dono (01/12, prints: 21 pastas apagadas, contagem 0).
+- [x] Depois da limpeza, a contagem continuou 0 (01/12, print).
+- [ ] Commit, Pull Request e merge, a pedido do dono. Versão: o dono decide.
+- **Pronto quando:** no Mac, depois de usar o app, a frase inventada não aparecer em `~/.claude`.
 
 ## Depois da fase 4: conversa completa na pasta do projeto do cliente
 Ideia do dono (26/11), a fazer em chat próprio.
@@ -167,8 +182,6 @@ Ideia do dono (26/11), a fazer em chat próprio.
 - **Fora:** liberar ferramentas ou arquivos no botão Enviar.
 
 ## Ajustes anotados, ainda sem fase (encaixar quando o dono decidir)
-- Privacidade: avaliar `--no-session-persistence` no Claude local dentro do app, para o texto não
-  ficar no histórico do Claude Code (achado em 27/11).
 - Sequenciar com "continue" estoura 600 s no Claude local (ver ERROS): orientar ou ajustar o tempo.
 - Testes: versão mínima do Python, ou ajustar o `monkeypatch` do `test_api_contract.py` (ver ERROS).
 - CI: avaliar o Dependabot para avisar quando houver versão nova das ações presas a um commit.

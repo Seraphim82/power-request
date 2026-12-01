@@ -3,6 +3,14 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); números de versão
 seguem [SemVer](https://semver.org/lang/pt-BR/). Só o macOS foi testado.
 
+## [Não lançado]
+
+### Segurança
+- **Claude (Local) dentro do app** não grava mais a conversa no histórico do Claude Code (`~/.claude`):
+  a chamada usa `--no-session-persistence` e a variável `CLAUDE_CODE_SKIP_PROMPT_HISTORY`. Versão do
+  Claude que recusar a opção: o app avisa e não usa o Claude sem a proteção. Conversas gravadas antes
+  continuam no disco até a limpeza automática do Claude Code.
+
 ## [2.2.0] - 2026-11-27
 
 ### Adicionado
