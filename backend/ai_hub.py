@@ -137,9 +137,12 @@ LOCAL_CLI_SPECS: dict[str, dict[str, Any]] = {
 # Claude (Local) dentro do app: sem ferramentas internas, sem MCP e sem personalizações
 # (ganchos, plugins, skills, CLAUDE.md, memória automática). Vale para todo uso dentro do app
 # (Testar Conexão, revisão, otimização, Enviar e Sequenciar). Não vale para Abrir no Terminal.
+# Também não deixa a conversa gravada no histórico do Claude Code (`~/.claude`): o texto enviado
+# pelo app não fica em transcrição no disco (privacidade).
 # Limite (documentação oficial): ganchos impostos por política de administrador continuam valendo.
 CLAUDE_ARGS_PROTEGIDOS: tuple[str, ...] = (
     "-p",
+    "--no-session-persistence",  # não salva a sessão no disco (só existe com -p)
     "--safe-mode",  # desliga ganchos, plugins, skills, CLAUDE.md, memória e servidores MCP
     "--tools", "",  # nenhuma ferramenta interna (arquivos, terminal, web)
     "--strict-mcp-config",  # ignora os servidores MCP configurados (não passamos --mcp-config)
@@ -148,7 +151,8 @@ CLAUDE_ARGS_PROTEGIDOS: tuple[str, ...] = (
 PREFIXO_PASTA_CLAUDE = "power-request-claude-"
 AVISO_CLAUDE_SEM_MODO_SEGURO = (
     "Sua versão do Claude (Local) não aceita o modo seguro que o app exige (sem ferramentas, "
-    "sem MCP e sem ganchos). Por segurança, o app não usa o Claude sem essa proteção. "
+    "sem MCP, sem ganchos e sem guardar a conversa no histórico). Por segurança, o app não usa "
+    "o Claude sem essa proteção. "
     "No Terminal, rode claude update e use Testar Conexão de novo."
 )
 
@@ -431,6 +435,7 @@ class AIHubClient:
             raise AIHubSecurityError(f"Conector local sem trava de segurança: '{provider}'.")
         cmd = [binary_path, *CLAUDE_ARGS_PROTEGIDOS]
         env["CLAUDE_CODE_SAFE_MODE"] = "1"  # reforço do --safe-mode
+        env["CLAUDE_CODE_SKIP_PROMPT_HISTORY"] = "1"  # reforço do --no-session-persistence
         limite = timeout or self.LOCAL_CLI_TIMEOUT
         # Pasta nova e vazia a cada uso; apagada ao terminar, inclusive em erro ou tempo esgotado.
         with tempfile.TemporaryDirectory(prefix=PREFIXO_PASTA_CLAUDE) as pasta_isolada:

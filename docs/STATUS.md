@@ -1,6 +1,6 @@
 # Status do projeto
 
-Atualizado em 27/11/2026.
+Atualizado em 30/11/2026.
 
 ## Onde parou
 
@@ -68,12 +68,32 @@ Atualizado em 27/11/2026.
    alertas novos, merge pelo dono (`3943dea`); CI #23 e CodeQL #23 verdes na `main` (prints do
    dono). Antes do commit, `make check` no Mac: 503 testes de backend, tipos e build (print do
    dono). A branch `recurso/botao-fechar` foi apagada.
-4. **Versão 2.2.0** (número escolhido pelo dono, ainda não publicada), na branch `versao/2.2.0`:
+4. **Versão 2.2.0 publicada** (número escolhido pelo dono), feita na branch `versao/2.2.0`:
    só o número da versão e os documentos. Testada em Linux: 503 testes de backend, 22 de
    frontend, tipos e build. **No Mac (27/11, relato do dono, sem print):** "todos os passos rodaram
    com sucesso" no roteiro (`make check`, gerar o `.app`, abrir, versão 2.2.0 no servidor, fechar
-   pelo botão e conferir o app desligado). Falta commit, Pull Request, CI, merge, tag `v2.2.0` e
-   apagar a branch.
+   pelo botão e conferir o app desligado). O app gerado está na versão 2.2.0 (conferido no arquivo
+   do app).
+   **Fechamento:** Pull Request #10, 6 verificações verdes e sem alertas novos, merge `b643fd8`;
+   CI #25 e CodeQL #25 verdes na `main` (prints do dono). Tag anotada `v2.2.0` criada pelo
+   Terminal. Branches apagadas. **Conferido em 30/11 pelo Git (Mac e GitHub):** a `main` e a tag
+   `v2.2.0` estão em `b643fd8`, a tag é anotada e no GitHub só há a branch `main`. O stash antigo
+   continua guardado.
+5. **Privacidade do Claude local** (01/12, OK do dono ao plano), branch
+   `recurso/privacidade-claude-local`, sem commit. No Mac (print do dono): 21 arquivos de conversa em
+   `~/.claude/projects` vindos do app. Código: `--no-session-persistence` e
+   `CLAUDE_CODE_SKIP_PROMPT_HISTORY=1` no ponto único. **Em cópia em Linux (Python 3.10, Claude
+   simulado):** 510 testes de backend (503 anteriores, nenhum alterado, e 7 novos); 5 dos novos falham
+   sem a correção.
+   **No Mac (01/12, prints do dono):** `make check` passou (510 de backend, 22 de frontend, tipos e
+   build) e o app abriu com `make run`. Depois de enviar pelo app uma frase inventada (**relato do
+   dono, sem print do envio; não foi dito qual IA**), a contagem de arquivos de conversa continuou
+   em 21 e a busca da frase em `~/.claude` não achou nada (prints). Os 21 arquivos eram todos de
+   27/11 (17:34 a 23:24); nenhum de 01/12 (print). **Limpeza (01/12, prints do dono):** as 21 pastas
+   `power-request-claude*` foram apagadas e a contagem foi a 0. **Não conferidos:** **Depois da limpeza (01/12):** com o app aberto, Testar Conexão, revisão e Sequenciar funcionaram
+   (relato do dono) e a contagem continuou em **0** (print). **Não conferidos:** a otimização com IA;
+   o `history.jsonl`; o Claude real recusando a opção em versão antiga. Falta commit, Pull Request e
+   a escolha do número da versão (decisão do dono).
 
 Testes das correções (27/11). Com o número 2.1.1, o `make check` passou no Mac (print do dono):
 435 testes de backend, 22 de frontend, tipos e build. Os testes manuais abaixo são de antes da

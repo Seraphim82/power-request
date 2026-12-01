@@ -85,6 +85,18 @@ testado se o Claude real executaria um comando por essas opções.
   configuradas no GitHub e não estão no arquivo.
 - Teste novo: `backend/tests/test_fase8_limpeza.py` (os 2 falham sem a mudança).
 
+## Claude local gravava a conversa em `~/.claude` (achado em 27/11, corrigido em 01/12 em Linux)
+
+- **Sintoma (Mac, print do dono, 01/12):** 21 arquivos `.jsonl` em pastas `power-request-claude*` dentro de
+  `~/.claude/projects`. Não abertos; pelo nome, são usos do app.
+- **Causa:** `claude -p` salva a sessão em texto puro no disco (documentação do Claude Code).
+- **Solução:** `--no-session-persistence` nos argumentos protegidos e `CLAUDE_CODE_SKIP_PROMPT_HISTORY=1`
+  no ambiente do Claude, só no ponto único. O aviso de versão incompatível fala do histórico.
+- **Testes:** `backend/tests/test_privacidade_claude_local.py` (7 casos; 5 falham sem a correção).
+  Nenhum teste antigo alterado.
+- **Limites:** não apaga as conversas antigas; não alcança o texto no servidor da IA nem backups
+  (Time Machine); Abrir no Terminal e Antigravity não mudaram. **No Mac (01/12):** depois de um envio pelo app (relato do dono), nenhum arquivo novo e a frase de teste não apareceu em `~/.claude` (prints). Depois de apagar as 21 conversas antigas, Testar Conexão, revisão e Sequenciar funcionaram (relato) e a contagem seguiu em 0 (print). Não conferidos: otimização com IA, `history.jsonl` e versão antiga do Claude recusando a opção.
+
 ## Em aberto
 
 ### Botão Fechar Power Request: limites (27/11)
@@ -131,8 +143,8 @@ Os itens baixos foram tratados nos PRs A, B e C. Resta o limite abaixo.
   `test_cli_local_passa_ataque_shell_apenas_por_stdin_com_shell_false`,
   `test_cli_recebe_timeout_longo_e_pasta_temporaria` e
   `test_chamadas_antigas_continuam_sem_cwd_e_com_timeout_curto` (o nome ficou antigo).
-- **Limites:** ganchos de política de administrador continuam valendo (documentação); o texto pode
-  ficar no histórico do Claude Code (`~/.claude`), anotado no PLANO (`--no-session-persistence`).
+- **Limites:** ganchos de política de administrador continuam valendo (documentação); o texto ficava
+  no histórico do Claude Code (`~/.claude`): corrigido em 01/12 (ver "Claude local gravava a conversa").
 - **Situação:** testado em cópia em Linux com o Claude simulado. **No Mac (27/11, Claude 2.1.332,
   fora do app, mesmos argumentos):** com proteção, 0 ferramentas, 0 MCP e o gancho de teste não
   rodou; sem proteção, 157 ferramentas (129 MCP, incluindo Gmail e Drive) e o gancho rodou.
