@@ -175,8 +175,8 @@ Para desligar o app sem usar o Terminal. Plano aprovado pelo dono.
 ## Versão 2.2.1 (01/12): lançar a privacidade do Claude local
 - [x] Decidido pelo dono (01/12): versão 2.2.1. Número atualizado no código, no `.app` e no
   `CHANGELOG.md` (em cópia, sem commit).
-- [ ] Testar em Linux e conferir no Mac (`make check`, gerar o `.app` e ver a versão 2.2.1).
-- [ ] Fechamento: commit, Pull Request, merge, tag `v2.2.1` e apagar a branch.
+- [x] Testado em Linux (510 testes) e conferido no Mac (`make check`, `.app` e `/api/health` com 2.2.1, prints, 01/12).
+- [x] Fechamento (01/12, prints): Pull Request #12, merge `08764f9`, tag `v2.2.1` enviada e branch local apagada. Checks do PR #12 não conferidos por print.
 
 ## Depois da fase 4: conversa completa na pasta do projeto do cliente
 Ideia do dono (26/11), a fazer em chat próprio.

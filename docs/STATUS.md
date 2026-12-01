@@ -94,11 +94,13 @@ Atualizado em 01/12/2026.
    `power-request-claude*` foram apagadas e a contagem foi a 0. **Depois da limpeza (01/12):** com o app aberto, Testar Conexão, revisão e Sequenciar funcionaram
    (relato do dono) e a contagem continuou em **0** (print). **Não conferidos:** a otimização com IA;
    o `history.jsonl`; o Claude real recusando a opção em versão antiga.
-6. **Versão 2.2.1** (número escolhido pelo dono em 01/12, ainda não publicada), na branch
-   `versao/2.2.1`: só o número da versão (`backend/main.py`, `frontend/package.json` e
-   `package-lock.json`, `build_mac_app.sh`) e os documentos. Sem commit. **Em cópia em Linux
-   (01/12, Python 3.10, Claude simulado):** 510 testes de backend passaram, nenhum teste alterado, e
-   `APP_VERSION` aparece como 2.2.1. Frontend, tipos, build e o `.app` **não** foram rodados aqui.
+6. **Versão 2.2.1 publicada (01/12).** Só o número da versão (`backend/main.py`, `frontend/package.json` e
+   `package-lock.json`, `build_mac_app.sh`) e os documentos. **No Mac (prints do dono, 01/12):** `make check`
+   com 510 testes de backend, 22 de frontend, tipos e build; `.app` com `CFBundleVersion` 2.2.1; `/api/health`
+   respondeu `"version":"2.2.1"`; botão Fechar funcionou. Pull Request #12, merge `08764f9` e tag anotada
+   `v2.2.1` enviada ao GitHub, tudo pelo dono (print). Branch local apagada; stash
+   `envio-automatico-experimental` intacto. **Não conferido por print:** o resultado dos checks do PR #12
+   (CI e CodeQL).
 
 Testes das correções (27/11). Com o número 2.1.1, o `make check` passou no Mac (print do dono):
 435 testes de backend, 22 de frontend, tipos e build. Os testes manuais abaixo são de antes da
